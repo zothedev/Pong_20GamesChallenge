@@ -1,19 +1,29 @@
-[gd_scene load_steps=4 format=3 uid="uid://csc7tugj3yetr"]
+[gd_scene load_steps=4 format=3 uid="uid://b4l2030f0goox"]
 
-[ext_resource type="Texture2D" uid="uid://chlvisj33asii" path="res://assets/ball.png" id="1_7s4qf"]
-[ext_resource type="Script" uid="uid://bkjxbi0pwsxu8" path="res://scripts/ball.gd" id="1_cxlvu"]
+[ext_resource type="Script" uid="uid://cta5ngtvqo141" path="res://scripts/ball.gd" id="1_cxlvu"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_cxlvu"]
-radius = 11.0
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_n1dj2"]
 
-[node name="Ball" type="RigidBody2D"]
-gravity_scale = 0.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7s4qf"]
+size = Vector2(10, 10)
+
+[node name="Ball" type="CharacterBody2D"]
+scale = Vector2(3, 3)
 script = ExtResource("1_cxlvu")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(9.53674e-07, 0)
-scale = Vector2(0.011, 0.011)
-texture = ExtResource("1_7s4qf")
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_n1dj2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CircleShape2D_cxlvu")
+shape = SubResource("RectangleShape2D_7s4qf")
